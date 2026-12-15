@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HappyTools offers free online calculators, text tools and useful everyday utilities. Simple, fast and easy to use.">
+<meta name="theme-color" content="#f0fdf4">
+<title>HappyTools - Free Online Tools for Everyone</title>
+<style>
+:root {
+  --green:#15945b;
+  --dark:#173b2b;
+  --bg:#f7faf8;
+  --muted:#64748b;
+  --border:#e2e8e5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  color:#26352d;background:var(--bg);
+}
+header{
+  background:white;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+}
+.nav{
+  max-width:1100px;margin:auto;padding:16px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:800;color:var(--green)}
+.logo span{color:var(--dark)}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{text-align:center;padding:35px 10px 25px}
+.hero h1{font-size:clamp(30px,5vw,46px);color:var(--dark);margin:0 0 12px}
+.hero p{color:var(--muted);line-height:1.7}
+.search{
+  display:block;width:min(540px,100%);margin:25px auto;
+  padding:15px 18px;border:1px solid var(--border);
+  border-radius:12px;font-size:16px;outline-color:var(--green);
+}
+.section-title{font-size:23px;color:var(--dark);margin:30px 0 17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:20px;transition:.2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #173b2b12}
+.card-icon{font-size:28px}
+.card h3{margin:12px 0 7px;color:var(--dark)}
+.card p{color:var(--muted);font-size:13px;line-height:1.5;min-height:38px}
+button{
+  border:0;border-radius:9px;background:var(--green);
+  color:white;padding:11px 17px;cursor:pointer;font-weight:600;
+}
+button:hover{background:#107448}
+.tool-panel{
+  display:none;background:white;border:1px solid var(--border);
+  padding:24px;border-radius:16px;margin-top:25px;
+}
+.tool-panel.active{display:block}
+.tool-panel h2{color:var(--dark);margin-top:0}
+.tool-panel input,.tool-panel textarea,.tool-panel select{
+  width:100%;padding:12px;margin:8px 0 15px;
+  border:1px solid var(--border);border-radius:9px;
+  font-size:15px;background:white;
+}
+.tool-panel textarea{min-height:130px;resize:vertical}
+.field-label{font-size:14px;font-weight:600}
+.result{
+  background:#effaf3;padding:15px;border-radius:10px;
+  margin-top:15px;line-height:1.7;overflow-wrap:anywhere;
+}
+.close{float:right;background:#64748b}
+footer{
+  text-align:center;padding:30px 15px;
+  background:white;border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;margin-top:40px;
+}
+footer a{color:var(--green);text-decoration:none;margin:0 7px}
+@media(max-width:700px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ main{padding:20px 14px}
+}
+@media(max-width:430px){
+ .grid{grid-template-columns:1fr}
+ .hero{padding-top:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav">
+  <div class="logo">😊 Happy<span>Tools</span></div>
+  <a href="#tools">Explore Tools</a>
+ </nav>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Make Every Task Easier.</h1>
+  <p>Free online tools for everyone. Simple, fast and useful everyday solutions.</p>
+  <input class="search" id="search" placeholder="🔍 Search for a tool..." oninput="filterTools()">
+ </section>
+
+ <h2 class="section-title" id="tools">Explore Free Online Tools</h2>
+ <div class="grid" id="grid">
+  <article class="card" data-name="percentage calculator">
+   <div class="card-icon">🧮</div><h3>Percentage Calculator</h3>
+   <p>Calculate percentages, increases and decreases.</p>
+   <button onclick="openTool('percentage')">Use Tool</button>
+  </article>
+  <article class="card" data-name="age calculator">
+   <div class="card-icon">🎂</div><h3>Age Calculator</h3>
+   <p>Find your exact age in years, months and days.</p>
+   <button onclick="openTool('age')">Use Tool</button>
+  </article>
+  <article class="card" data-name="word counter">
+   <div class="card-icon">📝</div><h3>Word Counter</h3>
+   <p>Count words, characters and sentences instantly.</p>
+   <button onclick="openTool('word')">Use Tool</button>
+  </article>
+  <article class="card" data-name="case converter">
+   <div class="card-icon">🔠</div><h3>Case Converter</h3>
+   <p>Convert text into uppercase, lowercase or title case.</p>
+   <button onclick="openTool('case')">Use Tool</button>
+  </article>
+  <article class="card" data-name="password generator">
+   <div class="card-icon">🔐</div><h3>Password Generator</h3>
+   <p>Create random passwords directly in your browser.</p>
+   <button onclick="openTool('password')">Use Tool</button>
+  </article>
+  <article class="card" data-name="bmi calculator">
+   <div class="card-icon">💚</div><h3>BMI Calculator</h3>
+   <p>Calculate your body mass index using height and weight.</p>
+   <button onclick="openTool('bmi')">Use Tool</button>
+  </article>
+ </div>
+
+ <section class="tool-panel" id="panel">
+  <button class="close" onclick="closeTool()">Close ×</button>
+  <div id="tool-content"></div>
+ </section>
+
+ <section>
+  <h2 class="section-title">Why Choose HappyTools?</h2>
+  <div class="grid">
+   <article class="card"><div class="card-icon">⚡</div><h3>Fast & Simple</h3><p>Get results quickly without complicated steps.</p></article>
+   <article class="card"><div class="card-icon">🆓</div><h3>Free to Use</h3><p>Useful tools without a subscription.</p></article>
+   <article class="card"><div class="card-icon">📱</div><h3>Mobile Friendly</h3><p>Use our tools on phones, tablets and computers.</p></article>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <p>© <span id="year"></span> HappyTools. All rights reserved.</p>
+ <p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></p>
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+function filterTools(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card[data-name]').forEach(card=>{
+  card.style.display=card.dataset.name.includes(q)?'':'none';
+ });
+}
+
+function openTool(name){
+ const panel=document.getElementById('panel');
+ const content=document.getElementById('tool-content');
+ const tools={
+ percentage:`<h2>Percentage Calculator</h2>
+ <label class="field-label">What is the percentage?</label>
+ <input id="p1" type="number" placeholder="Enter percentage">
+ <label class="field-label">Of what number?</label>
+ <input id="p2" type="number" placeholder="Enter number">
+ <button onclick="calcPercent()">Calculate</button><div id="answer" class="result">Your answer will appear here.</div>`,
+
+ age:`<h2>Age Calculator</h2>
+ <label class="field-label">Your date of birth</label>
+ <input id="dob" type="date">
+ <button onclick="calcAge()">Calculate Age</button>
+ <div id="answer" class="result">Your age will appear here.</div>`,
+
+ word:`<h2>Word Counter</h2>
+ <textarea id="words" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
+ <div id="answer" class="result">Words: 0 | Characters: 0 | Sentences: 0</div>`,
+
+ case:`<h2>Case Converter</h2>
+ <textarea id="caseText" placeholder="Enter your text..."></textarea>
+ <button onclick="convertCase('upper')">UPPERCASE</button>
+ <button onclick="convertCase('lower')">lowercase</button>
+ <button onclick="convertCase('title')">Title Case</button>
+ <div id="answer" class="result">Converted text will appear here.</div>`,
+
+ password:`<h2>Password Generator</h2>
+ <label class="field-label">Password length</label>
+ <input id="length" type="number" value="16" min="8" max="64">
+ <button onclick="generatePassword()">Generate Password</button>
+ <div id="answer" class="result">Your password will appear here.</div>`,
+
+ bmi:`<h2>BMI Calculator</h2>
+ <label class="field-label">Weight (kg)</label>
+ <input id="weight" type="number" min="1" placeholder="Example: 65">
+ <label class="field-label">Height (cm)</label>
+ <input id="height" type="number" min="1" placeholder="Example: 170">
+ <button onclick="calcBMI()">Calculate BMI</button>
+ <div id="answer" class="result">Your BMI will appear here.</div>`
+ };
+ content.innerHTML=tools[name];
+ panel.classList.add('active');
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeTool(){
+ document.getElementById('panel').classList.remove('active');
+}
+
+function calcPercent(){
+ const p=Number(document.getElementById('p1').value);
+ const n=Number(document.getElementById('p2').value);
+ if(!document.getElementById('p1').value||!document.getElementById('p2').value){
+  answer.textContent='Please enter both numbers.';return;
+ }
+ answer.textContent=p+'% of '+n+' = '+(p*n/100);
+}
+function calcAge(){
+ const v=document.getElementById('dob').value;
+ if(!v){answer.textContent='Please select your birth date.';return;}
+ const birth=new Date(v+'T00:00:00');
+ const now=new Date();
+ if(birth>now){answer.textContent='Birth date cannot be in the future.';return;}
+ let y=now.getFullYear()-birth.getFullYear();
+ let m=now.getMonth()-birth.getMonth();
+ let d=now.getDate()-birth.getDate();
+ if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+ if(m<0){y--;m+=12;}
+ answer.textContent=`Your age is ${y} years, ${m} months and ${d} days.`;
+}
+function countWords(){
+ const t=document.getElementById('words').value.trim();
+ const words=t?t.split(/\s+/).length:0;
+ const chars=document.getElementById('words').value.length;
+ const sentences=t?(t.match(/[.!?]+/g)||[]).length:0;
+ answer.textContent=`Words: ${words} | Characters: ${chars} | Sentences: ${sentences}`;
+}
+function convertCase(type){
+ let t=document.getElementById('caseText').value;
+ if(type==='upper')t=t.toUpperCase();
+ if(type==='lower')t=t.toLowerCase();
+ if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ answer.textContent=t||'Please enter some text.';
+}
+function generatePassword(){
+ const len=Number(document.getElementById('length').value);
+ if(!Number.isInteger(len)||len<8||len>64){
+  answer.textContent='Choose a length between 8 and 64.';return;
+ }
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+ const bytes=new Uint32Array(len);
+ crypto.getRandomValues(bytes);
+ const result=Array.from(bytes,b=>chars[b%chars.length]).join('');
+ answer.innerHTML='<strong></strong>';
+ answer.firstElementChild.textContent=result;
+ const btn=document.createElement('button');
+ btn.textContent='Copy Password';
+ btn.style.marginLeft='10px';
+ btn.onclick=()=>navigator.clipboard.writeText(result).then(()=>btn.textContent='Copied!');
+ answer.appendChild(btn);
+}
+function calcBMI(){
+ const w=Number(document.getElementById('weight').value);
+ const h=Number(document.getElementById('height').value);
+ if(!w||!h||w<=0||h<=0){answer.textContent='Enter valid weight and height.';return;}
+ const bmi=w/((h/100)**2);
+ let category=bmi<18.5?'Below normal range':bmi<25?'Normal range':bmi<30?'Above normal range':'Obesity range';
+ answer.textContent=`Your BMI is ${bmi.toFixed(1)}. ${category}. BMI is a screening measure, not a medical diagnosis.`;
+}
+</script>
+</body>
+</html>
