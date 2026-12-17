@@ -4,280 +4,934 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="HappyTools offers free online calculators, text tools and useful everyday utilities. Simple, fast and easy to use.">
-<meta name="theme-color" content="#f0fdf4">
-<title>HappyTools - Free Online Tools for Everyone</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="HappyTools - Free online PDF tools, calculators, image utilities and text tools. Fast, simple and secure.">
+<title>HappyTools - Free Online Tools</title>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
 <style>
-:root {
-  --green:#15945b;
-  --dark:#173b2b;
-  --bg:#f7faf8;
-  --muted:#64748b;
-  --border:#e2e8e5;
+:root{
+  --primary:#079669;
+  --primary-dark:#067653;
+  --primary-light:#e8f8f1;
+  --navy:#142b3b;
+  --text:#344653;
+  --muted:#778692;
+  --bg:#f6f9f8;
+  --white:#fff;
+  --border:#e7eeeb;
+  --shadow:0 8px 30px rgba(20,43,59,.06);
+  --radius:18px;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;font-family:Arial,sans-serif;
-  color:#26352d;background:var(--bg);
+  margin:0;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.6;
 }
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+
+/* HEADER */
 header{
-  background:white;border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:10;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
 }
 .nav{
-  max-width:1100px;margin:auto;padding:16px 20px;
-  display:flex;align-items:center;justify-content:space-between;
+  min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
 }
-.logo{font-size:25px;font-weight:800;color:var(--green)}
-.logo span{color:var(--dark)}
-.nav a{color:var(--muted);text-decoration:none;font-size:14px}
-main{max-width:1100px;margin:auto;padding:35px 20px}
-.hero{text-align:center;padding:35px 10px 25px}
-.hero h1{font-size:clamp(30px,5vw,46px);color:var(--dark);margin:0 0 12px}
-.hero p{color:var(--muted);line-height:1.7}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:25px;
+  font-weight:850;
+  letter-spacing:-1px;
+  color:var(--navy);
+}
+.logo-icon{
+  width:39px;height:39px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  color:white;
+  background:linear-gradient(135deg,#0bb77f,#057d5b);
+  font-size:22px;
+}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;font-weight:600;color:#526371}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta{
+  background:var(--primary);
+  color:white!important;
+  padding:11px 18px;
+  border-radius:10px;
+}
+.menu-toggle{
+  display:none;
+  background:var(--primary-light);
+  color:var(--primary-dark);
+  font-size:23px;
+  padding:5px 12px;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 85% 10%,rgba(18,194,132,.12),transparent 35%),
+    linear-gradient(180deg,#fff 0%,#f5fbf8 100%);
+  padding:83px 0 65px;
+  text-align:center;
+}
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--primary-dark);
+  background:var(--primary-light);
+  border:1px solid #ccefe0;
+  border-radius:50px;
+  padding:7px 14px;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.5px;
+}
+.hero h1{
+  max-width:850px;
+  margin:22px auto 15px;
+  color:var(--navy);
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.1;
+  letter-spacing:-2.8px;
+}
+.hero h1 span{color:var(--primary)}
+.hero p{
+  max-width:610px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:17px;
+}
+.search-wrap{
+  position:relative;
+  max-width:590px;
+  margin:32px auto 18px;
+}
+.search-icon{
+  position:absolute;
+  left:19px;
+  top:14px;
+  font-size:19px;
+}
 .search{
-  display:block;width:min(540px,100%);margin:25px auto;
-  padding:15px 18px;border:1px solid var(--border);
-  border-radius:12px;font-size:16px;outline-color:var(--green);
+  width:100%;
+  padding:17px 20px 17px 51px;
+  border:1px solid #dfe9e4;
+  border-radius:14px;
+  background:white;
+  box-shadow:0 8px 25px rgba(20,43,59,.07);
+  outline:none;
+  font-size:15px;
 }
-.section-title{font-size:23px;color:var(--dark);margin:30px 0 17px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{
-  background:white;border:1px solid var(--border);
-  border-radius:15px;padding:20px;transition:.2s;
+.search:focus{border-color:var(--primary)}
+.hero-note{font-size:12px!important;color:#91a098!important}
+
+/* TRUST STRIP */
+.trust{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+  margin-top:32px;
+  color:#687a73;
+  font-size:13px;
+  font-weight:600;
 }
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #173b2b12}
-.card-icon{font-size:28px}
-.card h3{margin:12px 0 7px;color:var(--dark)}
-.card p{color:var(--muted);font-size:13px;line-height:1.5;min-height:38px}
-button{
-  border:0;border-radius:9px;background:var(--green);
-  color:white;padding:11px 17px;cursor:pointer;font-weight:600;
+.trust span{display:flex;align-items:center;gap:7px}
+
+/* MAIN */
+main{padding:30px 0 70px}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin:40px 0 20px;
 }
-button:hover{background:#107448}
-.tool-panel{
-  display:none;background:white;border:1px solid var(--border);
-  padding:24px;border-radius:16px;margin-top:25px;
+.section-heading h2{
+  color:var(--navy);
+  font-size:27px;
+  letter-spacing:-.7px;
+  margin:0;
 }
-.tool-panel.active{display:block}
-.tool-panel h2{color:var(--dark);margin-top:0}
-.tool-panel input,.tool-panel textarea,.tool-panel select{
-  width:100%;padding:12px;margin:8px 0 15px;
-  border:1px solid var(--border);border-radius:9px;
-  font-size:15px;background:white;
+.section-heading p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.tool-count{font-size:13px;color:var(--muted)}
+.category-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:22px 0 25px;
 }
-.tool-panel textarea{min-height:130px;resize:vertical}
-.field-label{font-size:14px;font-weight:600}
+.category-btn{
+  background:white;
+  color:#62716d;
+  border:1px solid var(--border);
+  padding:9px 16px;
+  border-radius:50px;
+  font-size:13px;
+  font-weight:650;
+  transition:.2s;
+}
+.category-btn:hover,.category-btn.active{
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+.tool-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:19px;
+}
+.tool-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:23px;
+  box-shadow:0 3px 12px rgba(20,43,59,.025);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.tool-card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+  border-color:#bde8d6;
+}
+.tool-icon{
+  width:52px;height:52px;
+  border-radius:15px;
+  display:grid;place-items:center;
+  font-size:26px;
+  background:var(--primary-light);
+}
+.tool-card h3{
+  color:var(--navy);
+  margin:17px 0 6px;
+  font-size:18px;
+}
+.tool-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.65;
+  min-height:43px;
+  margin:0 0 18px;
+}
+.tool-card button{
+  width:100%;
+  border:1px solid #cfece0;
+  border-radius:10px;
+  padding:11px;
+  background:#f3fbf7;
+  color:var(--primary-dark);
+  font-weight:750;
+  font-size:13px;
+  transition:.2s;
+}
+.tool-card button:hover{
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+.empty-state{
+  display:none;
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+
+/* TOOL WORKSPACE */
+.workspace{
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:30px;
+  margin-top:35px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:95px;
+}
+.workspace.active{display:block}
+.workspace-top{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:start;
+  border-bottom:1px solid var(--border);
+  padding-bottom:20px;
+  margin-bottom:24px;
+}
+.workspace h2{margin:0;color:var(--navy);font-size:25px}
+.workspace-description{color:var(--muted);font-size:14px;margin:5px 0 0}
+.close-btn{
+  background:#f1f5f4;
+  color:#52635e;
+  padding:8px 13px;
+}
+.close-btn:hover{background:#e4ece8}
+.field-label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:12px 0 6px}
+.workspace input,.workspace textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #dfe8e4;
+  border-radius:10px;
+  background:white;
+  outline:none;
+  margin-bottom:14px;
+}
+.workspace input:focus,.workspace textarea:focus{border-color:var(--primary)}
+.workspace textarea{min-height:140px;resize:vertical}
+.action-btn{
+  background:linear-gradient(135deg,#0ab17b,#07865f);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:13px 20px;
+  font-weight:750;
+}
+.action-btn:hover{background:var(--primary-dark)}
+.action-btn:disabled{opacity:.6;cursor:not-allowed}
+.secondary-btn{
+  background:#edf7f2;
+  color:var(--primary-dark);
+  border:1px solid #cfece0;
+  border-radius:10px;
+  padding:12px 17px;
+  font-weight:700;
+}
 .result{
-  background:#effaf3;padding:15px;border-radius:10px;
-  margin-top:15px;line-height:1.7;overflow-wrap:anywhere;
+  margin-top:17px;
+  padding:15px 17px;
+  border-radius:11px;
+  background:#effaf4;
+  color:#226347;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  min-height:48px;
 }
-.close{float:right;background:#64748b}
+.result.error{background:#fff0f0;color:#a33b3b}
+.result:empty{display:none}
+.file-drop{
+  border:2px dashed #b9dfce;
+  background:#f6fcf8;
+  border-radius:15px;
+  padding:35px 20px;
+  text-align:center;
+  margin:16px 0;
+}
+.file-drop .drop-icon{font-size:38px}
+.file-drop strong{display:block;color:var(--navy);margin:7px 0}
+.file-drop p{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.file-drop input{max-width:100%;border:0;padding:8px}
+.file-list{
+  list-style:none;
+  margin:15px 0;
+  padding:0;
+}
+.file-list li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-bottom:8px;
+  font-size:13px;
+  color:var(--text);
+}
+.file-size{color:var(--muted);white-space:nowrap}
+.privacy-note{font-size:12px;color:var(--muted);margin-top:15px}
+
+/* BENEFITS */
+.benefits{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:60px;
+}
+.benefit{
+  text-align:center;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:27px 20px;
+}
+.benefit-icon{font-size:29px}
+.benefit h3{color:var(--navy);font-size:17px;margin:12px 0 5px}
+.benefit p{color:var(--muted);font-size:13px;margin:0}
+
+/* FOOTER */
 footer{
-  text-align:center;padding:30px 15px;
-  background:white;border-top:1px solid var(--border);
-  color:var(--muted);font-size:13px;margin-top:40px;
+  background:#122a39;
+  color:#d4e2dc;
+  padding:45px 0 20px;
 }
-footer a{color:var(--green);text-decoration:none;margin:0 7px}
-@media(max-width:700px){
- .grid{grid-template-columns:repeat(2,1fr)}
- main{padding:20px 14px}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
 }
-@media(max-width:430px){
- .grid{grid-template-columns:1fr}
- .hero{padding-top:20px}
+.footer-brand{max-width:350px}
+.footer-brand .logo{color:white}
+.footer-brand p{font-size:13px;color:#a8bbb2;line-height:1.8}
+.footer-links h4{color:white;margin:0 0 12px}
+.footer-links a{display:block;color:#b6c8c0;font-size:13px;margin:8px 0}
+.footer-links a:hover{color:#6de0b4}
+.copyright{
+  border-top:1px solid #29404d;
+  margin-top:32px;
+  padding-top:18px;
+  text-align:center;
+  color:#9db0a8;
+  font-size:12px;
+}
+
+@media(max-width:800px){
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:65px 0 50px}
+  .nav-links{gap:15px}
+}
+@media(max-width:560px){
+  .container{width:min(100% - 28px,1160px)}
+  .nav{min-height:67px}
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:67px;
+    left:0;right:0;
+    padding:18px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:8px}
+  .hero{padding:53px 0 40px}
+  .hero h1{letter-spacing:-1.5px}
+  .hero p{font-size:15px}
+  .trust{gap:12px;font-size:11px}
+  .tool-grid{grid-template-columns:1fr}
+  .tool-card{padding:20px}
+  .section-heading h2{font-size:23px}
+  .workspace{padding:19px}
+  .workspace-top{gap:8px}
+  .workspace h2{font-size:21px}
+  .benefits{grid-template-columns:1fr}
+  .footer-inner{flex-direction:column}
 }
 </style>
 </head>
+
 <body>
+
 <header>
- <nav class="nav">
-  <div class="logo">😊 Happy<span>Tools</span></div>
-  <a href="#tools">Explore Tools</a>
- </nav>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="logo-icon">H</span>
+      Happy<span>Tools</span>
+    </a>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tools" onclick="closeMenu()">All Tools</a>
+      <a href="#pdf" onclick="selectCategory('pdf');closeMenu()">PDF Tools</a>
+      <a href="#calculators" onclick="selectCategory('calculator');closeMenu()">Calculators</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a class="nav-cta" href="#tools" onclick="closeMenu()">Explore Tools →</a>
+    </nav>
+  </div>
 </header>
 
-<main>
- <section class="hero">
-  <h1>Make Every Task Easier.</h1>
-  <p>Free online tools for everyone. Simple, fast and useful everyday solutions.</p>
-  <input class="search" id="search" placeholder="🔍 Search for a tool..." oninput="filterTools()">
- </section>
-
- <h2 class="section-title" id="tools">Explore Free Online Tools</h2>
- <div class="grid" id="grid">
-  <article class="card" data-name="percentage calculator">
-   <div class="card-icon">🧮</div><h3>Percentage Calculator</h3>
-   <p>Calculate percentages, increases and decreases.</p>
-   <button onclick="openTool('percentage')">Use Tool</button>
-  </article>
-  <article class="card" data-name="age calculator">
-   <div class="card-icon">🎂</div><h3>Age Calculator</h3>
-   <p>Find your exact age in years, months and days.</p>
-   <button onclick="openTool('age')">Use Tool</button>
-  </article>
-  <article class="card" data-name="word counter">
-   <div class="card-icon">📝</div><h3>Word Counter</h3>
-   <p>Count words, characters and sentences instantly.</p>
-   <button onclick="openTool('word')">Use Tool</button>
-  </article>
-  <article class="card" data-name="case converter">
-   <div class="card-icon">🔠</div><h3>Case Converter</h3>
-   <p>Convert text into uppercase, lowercase or title case.</p>
-   <button onclick="openTool('case')">Use Tool</button>
-  </article>
-  <article class="card" data-name="password generator">
-   <div class="card-icon">🔐</div><h3>Password Generator</h3>
-   <p>Create random passwords directly in your browser.</p>
-   <button onclick="openTool('password')">Use Tool</button>
-  </article>
-  <article class="card" data-name="bmi calculator">
-   <div class="card-icon">💚</div><h3>BMI Calculator</h3>
-   <p>Calculate your body mass index using height and weight.</p>
-   <button onclick="openTool('bmi')">Use Tool</button>
-  </article>
- </div>
-
- <section class="tool-panel" id="panel">
-  <button class="close" onclick="closeTool()">Close ×</button>
-  <div id="tool-content"></div>
- </section>
-
- <section>
-  <h2 class="section-title">Why Choose HappyTools?</h2>
-  <div class="grid">
-   <article class="card"><div class="card-icon">⚡</div><h3>Fast & Simple</h3><p>Get results quickly without complicated steps.</p></article>
-   <article class="card"><div class="card-icon">🆓</div><h3>Free to Use</h3><p>Useful tools without a subscription.</p></article>
-   <article class="card"><div class="card-icon">📱</div><h3>Mobile Friendly</h3><p>Use our tools on phones, tablets and computers.</p></article>
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag">✦ YOUR EVERYDAY DIGITAL TOOLBOX</div>
+    <h1>Make your work <span>easier.</span><br>Get more done.</h1>
+    <p>Simple, powerful and free online tools to help you work smarter. Everything you need in one place.</p>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search" id="search" type="search" placeholder="Search for a tool..." oninput="filterTools()">
+    </div>
+    <p class="hero-note">No complicated setup. Just choose a tool and get started.</p>
+    <div class="trust">
+      <span>✓ Free tools</span>
+      <span>✓ Easy to use</span>
+      <span>✓ Mobile friendly</span>
+      <span>✓ Browser-based processing</span>
+    </div>
   </div>
- </section>
+</section>
+
+<main class="container" id="tools">
+
+  <div class="section-heading">
+    <div>
+      <h2>Explore our tools</h2>
+      <p>Everything you need, organized in one place.</p>
+    </div>
+    <span class="tool-count" id="toolCount">7 tools</span>
+  </div>
+
+  <div class="category-bar">
+    <button class="category-btn active" data-category="all" onclick="selectCategory('all')">All Tools</button>
+    <button class="category-btn" data-category="pdf" onclick="selectCategory('pdf')">📄 PDF Tools</button>
+    <button class="category-btn" data-category="calculator" onclick="selectCategory('calculator')">🧮 Calculators</button>
+    <button class="category-btn" data-category="text" onclick="selectCategory('text')">✍️ Text Tools</button>
+  </div>
+
+  <div class="tool-grid" id="toolGrid">
+
+    <article class="tool-card" data-name="merge pdf combine files" data-category="pdf">
+      <div class="tool-icon">📑</div>
+      <h3>Merge PDF</h3>
+      <p>Combine multiple PDF documents into one file quickly.</p>
+      <button onclick="openTool('merge')">Open Tool →</button>
+    </article>
+
+    <article class="tool-card" data-name="percentage calculator" data-category="calculator">
+      <div class="tool-icon">🧮</div>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate percentages, increases and decreases.</p>
+      <button onclick="openTool('percentage')">Open Tool →</button>
+    </article>
+
+    <article class="tool-card" data-name="age calculator date of birth" data-category="calculator">
+      <div class="tool-icon">🎂</div>
+      <h3>Age Calculator</h3>
+      <p>Calculate your exact age in years, months and days.</p>
+      <button onclick="openTool('age')">Open Tool →</button>
+    </article>
+
+    <article class="tool-card" data-name="word counter text" data-category="text">
+      <div class="tool-icon">📝</div>
+      <h3>Word Counter</h3>
+      <p>Count words, characters and sentences instantly.</p>
+      <button onclick="openTool('word')">Open Tool →</button>
+    </article>
+
+    <article class="tool-card" data-name="case converter uppercase lowercase" data-category="text">
+      <div class="tool-icon">🔠</div>
+      <h3>Case Converter</h3>
+      <p>Convert text to uppercase, lowercase or title case.</p>
+      <button onclick="openTool('case')">Open Tool →</button>
+    </article>
+
+    <article class="tool-card" data-name="password generator secure" data-category="text">
+      <div class="tool-icon">🔐</div>
+      <h3>Password Generator</h3>
+      <p>Create random passwords directly in your browser.</p>
+      <button onclick="openTool('password')">Open Tool →</button>
+    </article>
+
+    <article class="tool-card" data-name="bmi calculator body mass index" data-category="calculator">
+      <div class="tool-icon">💚</div>
+      <h3>BMI Calculator</h3>
+      <p>Calculate your body mass index using height and weight.</p>
+      <button onclick="openTool('bmi')">Open Tool →</button>
+    </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">No tools found. Try another search.</div>
+
+  <section class="workspace" id="workspace">
+    <div class="workspace-top">
+      <div>
+        <h2 id="workspaceTitle">Tool</h2>
+        <p class="workspace-description" id="workspaceDescription"></p>
+      </div>
+      <button class="close-btn" onclick="closeTool()">✕ Close</button>
+    </div>
+    <div id="workspaceContent"></div>
+  </section>
+
+  <section class="benefits" id="about">
+    <article class="benefit">
+      <div class="benefit-icon">⚡</div>
+      <h3>Fast & Simple</h3>
+      <p>Easy interfaces that help you finish everyday tasks quickly.</p>
+    </article>
+    <article class="benefit">
+      <div class="benefit-icon">🔒</div>
+      <h3>Privacy Focused</h3>
+      <p>Supported file tools process your files locally in your browser.</p>
+    </article>
+    <article class="benefit">
+      <div class="benefit-icon">📱</div>
+      <h3>Works Everywhere</h3>
+      <p>Use HappyTools on mobile, tablet or desktop.</p>
+    </article>
+  </section>
+
 </main>
 
 <footer>
- <p>© <span id="year"></span> HappyTools. All rights reserved.</p>
- <p><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></p>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-icon">H</span>
+          Happy<span>Tools</span>
+        </a>
+        <p>Your everyday digital toolbox. Simple, useful and accessible online tools to make work easier.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#tools">All Tools</a>
+        <a href="#tools" onclick="selectCategory('pdf')">PDF Tools</a>
+        <a href="#tools" onclick="selectCategory('calculator')">Calculators</a>
+      </div>
+      <div class="footer-links">
+        <h4>Information</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © <span id="year"></span> HappyTools. All rights reserved.
+    </div>
+  </div>
 </footer>
 
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let activeCategory = 'all';
+
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+function selectCategory(category){
+  activeCategory = category;
+  document.querySelectorAll('.category-btn').forEach(button=>{
+    button.classList.toggle('active',button.dataset.category===category);
+  });
+  filterTools();
+}
 
 function filterTools(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card[data-name]').forEach(card=>{
-  card.style.display=card.dataset.name.includes(q)?'':'none';
- });
+  const query = document.getElementById('search').value.toLowerCase().trim();
+  let visible = 0;
+
+  document.querySelectorAll('.tool-card').forEach(card=>{
+    const matchesText = card.dataset.name.includes(query);
+    const matchesCategory = activeCategory==='all' || card.dataset.category===activeCategory;
+    const show = matchesText && matchesCategory;
+    card.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+
+  document.getElementById('toolCount').textContent = visible + (visible===1?' tool':' tools');
+  document.getElementById('emptyState').style.display = visible===0?'block':'none';
 }
+
+function showResult(message,type='success'){
+  const answer = document.getElementById('answer');
+  if(!answer)return;
+  answer.className = 'result' + (type==='error'?' error':'');
+  answer.textContent = message;
+}
+
+const toolDetails = {
+  merge:['Merge PDF','Combine multiple PDF files into one document.'],
+  percentage:['Percentage Calculator','Calculate percentages easily.'],
+  age:['Age Calculator','Find your exact age.'],
+  word:['Word Counter','Count words and characters.'],
+  case:['Case Converter','Change the capitalization of your text.'],
+  password:['Password Generator','Generate a random password.'],
+  bmi:['BMI Calculator','Calculate your body mass index.']
+};
 
 function openTool(name){
- const panel=document.getElementById('panel');
- const content=document.getElementById('tool-content');
- const tools={
- percentage:`<h2>Percentage Calculator</h2>
- <label class="field-label">What is the percentage?</label>
- <input id="p1" type="number" placeholder="Enter percentage">
- <label class="field-label">Of what number?</label>
- <input id="p2" type="number" placeholder="Enter number">
- <button onclick="calcPercent()">Calculate</button><div id="answer" class="result">Your answer will appear here.</div>`,
+  const workspace = document.getElementById('workspace');
+  document.getElementById('workspaceTitle').textContent = toolDetails[name][0];
+  document.getElementById('workspaceDescription').textContent = toolDetails[name][1];
 
- age:`<h2>Age Calculator</h2>
- <label class="field-label">Your date of birth</label>
- <input id="dob" type="date">
- <button onclick="calcAge()">Calculate Age</button>
- <div id="answer" class="result">Your age will appear here.</div>`,
+  const content = {
+    merge:`
+      <div class="file-drop">
+        <div class="drop-icon">📄</div>
+        <strong>Select PDF files to combine</strong>
+        <p>Choose at least two PDF documents from your device.</p>
+        <input type="file" id="pdfFiles" accept=".pdf,application/pdf" multiple onchange="showSelectedFiles()">
+      </div>
+      <ul class="file-list" id="fileList"></ul>
+      <button class="action-btn" id="mergeButton" onclick="mergePDF()">Merge PDF Files →</button>
+      <div id="answer" class="result">Select at least two PDF files to get started.</div>
+      <p class="privacy-note">🔒 Your selected files are processed locally in your browser. They are not sent to our server. Password-protected PDFs may not be supported.</p>
+    `,
+    percentage:`
+      <label class="field-label">Percentage (%)</label>
+      <input id="p1" type="number" placeholder="Example: 20">
+      <label class="field-label">Number</label>
+      <input id="p2" type="number" placeholder="Example: 500">
+      <button class="action-btn" onclick="calcPercent()">Calculate →</button>
+      <div id="answer" class="result">Your answer will appear here.</div>
+    `,
+    age:`
+      <label class="field-label">Your date of birth</label>
+      <input id="dob" type="date">
+      <button class="action-btn" onclick="calcAge()">Calculate Age →</button>
+      <div id="answer" class="result">Your age will appear here.</div>
+    `,
+    word:`
+      <label class="field-label">Enter or paste your text</label>
+      <textarea id="words" placeholder="Start typing or paste your text here..." oninput="countWords()"></textarea>
+      <div id="answer" class="result">Words: 0 | Characters: 0 | Sentences: 0</div>
+    `,
+    case:`
+      <label class="field-label">Enter your text</label>
+      <textarea id="caseText" placeholder="Type or paste text here..."></textarea>
+      <button class="action-btn" onclick="convertCase('upper')">UPPERCASE</button>
+      <button class="secondary-btn" onclick="convertCase('lower')">lowercase</button>
+      <button class="secondary-btn" onclick="convertCase('title')">Title Case</button>
+      <div id="answer" class="result">Your converted text will appear here.</div>
+    `,
+    password:`
+      <label class="field-label">Password length (8–64)</label>
+      <input id="length" type="number" value="16" min="8" max="64">
+      <button class="action-btn" onclick="generatePassword()">Generate Password →</button>
+      <div id="answer" class="result">Your password will appear here.</div>
+    `,
+    bmi:`
+      <label class="field-label">Weight (kg)</label>
+      <input id="weight" type="number" min="1" placeholder="Example: 65">
+      <label class="field-label">Height (cm)</label>
+      <input id="height" type="number" min="1" placeholder="Example: 170">
+      <button class="action-btn" onclick="calcBMI()">Calculate BMI →</button>
+      <div id="answer" class="result">Your BMI will appear here.</div>
+    `
+  };
 
- word:`<h2>Word Counter</h2>
- <textarea id="words" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
- <div id="answer" class="result">Words: 0 | Characters: 0 | Sentences: 0</div>`,
-
- case:`<h2>Case Converter</h2>
- <textarea id="caseText" placeholder="Enter your text..."></textarea>
- <button onclick="convertCase('upper')">UPPERCASE</button>
- <button onclick="convertCase('lower')">lowercase</button>
- <button onclick="convertCase('title')">Title Case</button>
- <div id="answer" class="result">Converted text will appear here.</div>`,
-
- password:`<h2>Password Generator</h2>
- <label class="field-label">Password length</label>
- <input id="length" type="number" value="16" min="8" max="64">
- <button onclick="generatePassword()">Generate Password</button>
- <div id="answer" class="result">Your password will appear here.</div>`,
-
- bmi:`<h2>BMI Calculator</h2>
- <label class="field-label">Weight (kg)</label>
- <input id="weight" type="number" min="1" placeholder="Example: 65">
- <label class="field-label">Height (cm)</label>
- <input id="height" type="number" min="1" placeholder="Example: 170">
- <button onclick="calcBMI()">Calculate BMI</button>
- <div id="answer" class="result">Your BMI will appear here.</div>`
- };
- content.innerHTML=tools[name];
- panel.classList.add('active');
- panel.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('workspaceContent').innerHTML = content[name];
+  workspace.classList.add('active');
+  workspace.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
 function closeTool(){
- document.getElementById('panel').classList.remove('active');
+  document.getElementById('workspace').classList.remove('active');
+}
+
+function showSelectedFiles(){
+  const input = document.getElementById('pdfFiles');
+  const list = document.getElementById('fileList');
+  const files = Array.from(input.files || []);
+  list.innerHTML = '';
+
+  files.forEach(file=>{
+    const li = document.createElement('li');
+    const name = document.createElement('span');
+    const size = document.createElement('span');
+    name.textContent = '📄 ' + file.name;
+    size.className = 'file-size';
+    size.textContent = formatSize(file.size);
+    li.append(name,size);
+    list.appendChild(li);
+  });
+
+  showResult(files.length + ' file(s) selected. ' +
+    (files.length<2?'Select at least one more PDF.':'Ready to merge.'));
+}
+
+function formatSize(bytes){
+  if(bytes<1024)return bytes+' B';
+  if(bytes<1048576)return (bytes/1024).toFixed(1)+' KB';
+  return (bytes/1048576).toFixed(2)+' MB';
+}
+
+async function mergePDF(){
+  const input = document.getElementById('pdfFiles');
+  const button = document.getElementById('mergeButton');
+  const files = Array.from(input.files || []);
+
+  if(typeof PDFLib==='undefined'){
+    showResult('PDF library could not load. Check your internet connection and refresh the page.','error');
+    return;
+  }
+
+  if(files.length<2){
+    showResult('Please select at least two PDF files.','error');
+    return;
+  }
+
+  if(files.some(file=>!file.name.toLowerCase().endsWith('.pdf'))){
+    showResult('Please select PDF files only.','error');
+    return;
+  }
+
+  const maxTotalSize = 100*1024*1024;
+  if(files.reduce((sum,file)=>sum+file.size,0)>maxTotalSize){
+    showResult('The selected files exceed the 100 MB total size limit. Please choose smaller files.','error');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Merging PDFs...';
+  showResult('Processing your PDF files. Please wait...');
+
+  try{
+    const merged = await PDFLib.PDFDocument.create();
+
+    for(const file of files){
+      const bytes = await file.arrayBuffer();
+      const pdf = await PDFLib.PDFDocument.load(bytes);
+      const pages = await merged.copyPages(pdf,pdf.getPageIndices());
+      pages.forEach(page=>merged.addPage(page));
+    }
+
+    const result = await merged.save();
+    const blob = new Blob([result],{type:'application/pdf'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'happytools-merged.pdf';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+    showResult('Success! Your merged PDF has been downloaded.');
+  }catch(error){
+    console.error('Merge PDF error:',error);
+    showResult('Could not merge the selected PDFs. Check that the files are valid and not password-protected, then try again.','error');
+  }finally{
+    button.disabled = false;
+    button.textContent = 'Merge PDF Files →';
+  }
 }
 
 function calcPercent(){
- const p=Number(document.getElementById('p1').value);
- const n=Number(document.getElementById('p2').value);
- if(!document.getElementById('p1').value||!document.getElementById('p2').value){
-  answer.textContent='Please enter both numbers.';return;
- }
- answer.textContent=p+'% of '+n+' = '+(p*n/100);
+  const pText = document.getElementById('p1').value;
+  const nText = document.getElementById('p2').value;
+  if(pText===''||nText===''){
+    showResult('Please enter both numbers.','error');return;
+  }
+  const p = Number(pText),n = Number(nText);
+  if(!Number.isFinite(p)||!Number.isFinite(n)){
+    showResult('Please enter valid numbers.','error');return;
+  }
+  showResult(p+'% of '+n+' = '+(p*n/100));
 }
+
 function calcAge(){
- const v=document.getElementById('dob').value;
- if(!v){answer.textContent='Please select your birth date.';return;}
- const birth=new Date(v+'T00:00:00');
- const now=new Date();
- if(birth>now){answer.textContent='Birth date cannot be in the future.';return;}
- let y=now.getFullYear()-birth.getFullYear();
- let m=now.getMonth()-birth.getMonth();
- let d=now.getDate()-birth.getDate();
- if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
- if(m<0){y--;m+=12;}
- answer.textContent=`Your age is ${y} years, ${m} months and ${d} days.`;
+  const value = document.getElementById('dob').value;
+  if(!value){showResult('Please select your birth date.','error');return;}
+  const birth = new Date(value+'T00:00:00');
+  const now = new Date();
+  if(Number.isNaN(birth.getTime())||birth>now){
+    showResult('Please select a valid date that is not in the future.','error');return;
+  }
+
+  let years=now.getFullYear()-birth.getFullYear();
+  let months=now.getMonth()-birth.getMonth();
+  let days=now.getDate()-birth.getDate();
+
+  if(days<0){
+    months--;
+    days+=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+  }
+  if(months<0){years--;months+=12;}
+
+  showResult(`Your age is ${years} years, ${months} months and ${days} days.`);
 }
+
 function countWords(){
- const t=document.getElementById('words').value.trim();
- const words=t?t.split(/\s+/).length:0;
- const chars=document.getElementById('words').value.length;
- const sentences=t?(t.match(/[.!?]+/g)||[]).length:0;
- answer.textContent=`Words: ${words} | Characters: ${chars} | Sentences: ${sentences}`;
+  const original = document.getElementById('words').value;
+  const trimmed = original.trim();
+  const words = trimmed?trimmed.split(/\s+/).length:0;
+  const sentences = trimmed?(trimmed.match(/[.!?]+/g)||[]).length:0;
+  showResult(`Words: ${words} | Characters: ${original.length} | Sentences: ${sentences}`);
 }
+
 function convertCase(type){
- let t=document.getElementById('caseText').value;
- if(type==='upper')t=t.toUpperCase();
- if(type==='lower')t=t.toLowerCase();
- if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
- answer.textContent=t||'Please enter some text.';
+  let value = document.getElementById('caseText').value;
+  if(!value.trim()){showResult('Please enter some text.','error');return;}
+  if(type==='upper')value=value.toUpperCase();
+  if(type==='lower')value=value.toLowerCase();
+  if(type==='title')value=value.toLowerCase().replace(/\b\w/g,char=>char.toUpperCase());
+  showResult(value);
 }
+
 function generatePassword(){
- const len=Number(document.getElementById('length').value);
- if(!Number.isInteger(len)||len<8||len>64){
-  answer.textContent='Choose a length between 8 and 64.';return;
- }
- const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
- const bytes=new Uint32Array(len);
- crypto.getRandomValues(bytes);
- const result=Array.from(bytes,b=>chars[b%chars.length]).join('');
- answer.innerHTML='<strong></strong>';
- answer.firstElementChild.textContent=result;
- const btn=document.createElement('button');
- btn.textContent='Copy Password';
- btn.style.marginLeft='10px';
- btn.onclick=()=>navigator.clipboard.writeText(result).then(()=>btn.textContent='Copied!');
- answer.appendChild(btn);
+  const length = Number(document.getElementById('length').value);
+  if(!Number.isInteger(length)||length<8||length>64){
+    showResult('Choose a password length between 8 and 64.','error');return;
+  }
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+  const random = new Uint32Array(length);
+  crypto.getRandomValues(random);
+  const password = Array.from(random,value=>chars[value%chars.length]).join('');
+
+  const answer = document.getElementById('answer');
+  answer.className='result';
+  answer.textContent='Your password: ';
+
+  const strong = document.createElement('strong');
+  strong.textContent=password;
+  answer.appendChild(strong);
+
+  const copy = document.createElement('button');
+  copy.className='secondary-btn';
+  copy.style.marginLeft='10px';
+  copy.textContent='Copy';
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(password);
+      copy.textContent='Copied!';
+    }catch(error){
+      copy.textContent='Copy unavailable';
+    }
+  };
+  answer.appendChild(copy);
 }
+
 function calcBMI(){
- const w=Number(document.getElementById('weight').value);
- const h=Number(document.getElementById('height').value);
- if(!w||!h||w<=0||h<=0){answer.textContent='Enter valid weight and height.';return;}
- const bmi=w/((h/100)**2);
- let category=bmi<18.5?'Below normal range':bmi<25?'Normal range':bmi<30?'Above normal range':'Obesity range';
- answer.textContent=`Your BMI is ${bmi.toFixed(1)}. ${category}. BMI is a screening measure, not a medical diagnosis.`;
+  const weightText=document.getElementById('weight').value;
+  const heightText=document.getElementById('height').value;
+  const weight=Number(weightText),height=Number(heightText);
+
+  if(weightText===''||heightText===''||!Number.isFinite(weight)||!Number.isFinite(height)||weight<=0||height<=0){
+    showResult('Please enter valid weight and height.','error');return;
+  }
+
+  const bmi=weight/((height/100)**2);
+  const category=bmi<18.5?'Below normal range':
+    bmi<25?'Normal range':
+    bmi<30?'Above normal range':'Obesity range';
+
+  showResult(`Your BMI is ${bmi.toFixed(1)}. ${category}. BMI is a screening measure, not a medical diagnosis.`);
 }
 </script>
+
 </body>
 </html>
